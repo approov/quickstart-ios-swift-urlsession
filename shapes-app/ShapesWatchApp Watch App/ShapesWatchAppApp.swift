@@ -11,7 +11,7 @@ import SwiftUI
 struct ShapesWatchApp_Watch_AppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(mImage: "approov", mText: "")
+            ContentView()
         }
     }
 }

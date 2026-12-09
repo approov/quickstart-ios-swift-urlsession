@@ -42,10 +42,7 @@ let shapesClient = ShapesClient(session: defaultSession, shapesURL: shapesURL, a
                                 quickstartID: quickstartID)
 
 struct ContentView: View {
-    
-    init(mImage: String, mText: String) {
-        self.mImage = mImage
-        self.mText = mText
+    init() {
         //*** UNCOMMENT THE LINE BELOW TO USE APPROOV
         //try! ApproovService.initialize(config: "<enter-your-config-string-here>")
         
@@ -57,66 +54,13 @@ struct ContentView: View {
         //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
         //ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
     }
-    
-    @State var mImage: String
-    @State var mText: String
+
+    // The screen (see ShapesWatchScreen.swift)
     var body: some View {
-        VStack {
-            Image(mImage, bundle: nil)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxHeight: 200) // Adjust the maxHeight as needed
-                            .foregroundStyle(.tint)
-            Text(mText)
-                .multilineTextAlignment(.center) // Set alignment as needed
-                                .lineLimit(nil) // Allow multiline text
-            Spacer(minLength: 10)
-            HStack {
-                Button("Hello", action: {
-                    sayHello()
-                })
-                Spacer()
-                Button("Shape", action: {
-                    getShape()
-                })
-            }
-        }
-        .padding()
-        .background(LinearGradient(gradient: Gradient(colors: [Color.cyan.opacity(0.9), Color.cyan.opacity(0.5)]), startPoint: .top, endPoint: .bottom)) // Red gradient background for HStack
+        ShapesWatchScreen(client: shapesClient)
     }
-    
-    // Check hello endpoint
-    func sayHello() {
-        shapesClient.sayHello { result in
-            show(result)
-        }
-    }
-
-    // Get a shape
-    func getShape() {
-        let started = shapesClient.getShape { result in
-            show(result)
-        }
-        if started {
-            mImage = "approov"
-            mText = "Checking app ..."
-        }
-    }
-
-    // Show the result of a request
-    func show(_ result: ShapesResult) {
-        switch result.stage {
-        case .hello:
-            mImage = "hello"
-        case .shape(let kind):
-            mImage = kind.name
-        default:
-            mImage = "confused"
-        }
-        mText = "\(result.pill): \(result.title)"
-    }
-} // Struct
+}
 
 #Preview {
-    ContentView(mImage: "approov", mText: "Get Shape")
+    ContentView()
 }

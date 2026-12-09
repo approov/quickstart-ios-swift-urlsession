@@ -20,9 +20,6 @@ import UIKit
 //import ApproovURLSessionPackage
 
 class ViewController: UIViewController {
-    @IBOutlet weak var statusImageView: UIImageView!
-    @IBOutlet weak var statusTextView: UILabel!
-    
     //*** COMMENT THE LINE BELOW IF USING APPROOV
     var defaultSession = URLSession(configuration: .default)
     
@@ -67,40 +64,33 @@ class ViewController: UIViewController {
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
+
+        // Set up the screen
+        shapesView.configure(subtitle: "Swift · URLSession", shapesPath: shapesClient.shapesURL.path)
+        shapesView.helloButton.addTarget(self, action: #selector(checkHello), for: .touchUpInside)
+        shapesView.shapeButton.addTarget(self, action: #selector(checkShape), for: .touchUpInside)
     }
 
+    // The screen, from Main.storyboard (see ShapesView.swift)
+    var shapesView: ShapesView { return view as! ShapesView }
+
     // Check hello endpoint
-    @IBAction func checkHello() {
+    @objc func checkHello() {
         let started = shapesClient.sayHello { result in
-            self.show(result)
+            self.shapesView.show(result)
         }
         if started {
-            statusImageView.image = UIImage(named: "approov")
-            statusTextView.text = "Checking connectivity..."
+            shapesView.showLoading(path: ShapesClient.helloURL.path, from: shapesView.helloButton)
         }
     }
 
     // Check Approov-protected shapes endpoint
-    @IBAction func checkShape() {
+    @objc func checkShape() {
         let started = shapesClient.getShape { result in
-            self.show(result)
+            self.shapesView.show(result)
         }
         if started {
-            statusImageView.image = UIImage(named: "approov")
-            statusTextView.text = "Checking app authenticity..."
+            shapesView.showLoading(path: shapesClient.shapesURL.path, from: shapesView.shapeButton)
         }
-    }
-
-    // Show the result of a request
-    func show(_ result: ShapesResult) {
-        switch result.stage {
-        case .hello:
-            statusImageView.image = UIImage(named: "hello")
-        case .shape(let kind):
-            statusImageView.image = UIImage(named: kind.name)
-        default:
-            statusImageView.image = UIImage(named: "confused")
-        }
-        statusTextView.text = "\(result.pill): \(result.title)"
     }
 }
