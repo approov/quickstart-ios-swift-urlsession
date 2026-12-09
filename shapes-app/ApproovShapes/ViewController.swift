@@ -43,6 +43,10 @@ class ViewController: UIViewController {
     
     //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
+
+    // Sent on every request so the Shapes API can count each quickstart
+    let quickstartHeader = "X-Approov-Quickstart"
+    let quickstartID = "quickstart-ios-swift-urlsession"
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,8 +73,10 @@ class ViewController: UIViewController {
             self.statusImageView.image = UIImage(named: "approov")
             self.statusTextView.text = "Checking connectivity..."
         }
-        let helloURL = URL(string: "https://shapes.approov.io/v1/hello")!
-        let request = URLRequest(url: helloURL)
+        let helloURL = URL(string: "https://shapes.approov.io/hello")!
+        var request = URLRequest(url: helloURL)
+        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
         let task = defaultSession.dataTask(with: request) { (data, response, error) in
             let message: String
             let image: UIImage?
@@ -122,6 +128,7 @@ class ViewController: UIViewController {
         let shapesURL = URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!
         var request = URLRequest(url: shapesURL)
         request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
         let task = defaultSession.dataTask(with: request) { (data, response, error) in
             var message: String
             let image: UIImage?

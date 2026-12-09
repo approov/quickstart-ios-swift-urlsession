@@ -28,8 +28,12 @@ let apiSecretKey = "yXClypapWNHIifHUWmBIyPFAm"
 //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
 //let apiSecretKey = "shapes_api_key_placeholder"
 
+// Sent on every request so the Shapes API can count each quickstart
+let quickstartHeader = "X-Approov-Quickstart"
+let quickstartID = "quickstart-ios-swift-urlsession/watch"
+
 // The hello url
-let helloURL = URL(string: "https://shapes.approov.io/v1/hello")
+let helloURL = URL(string: "https://shapes.approov.io/hello")
 
 // The shapes endpoint:
 //     /v1/ is unprotected
@@ -92,7 +96,9 @@ struct ContentView: View {
     
     // Check hello endpoint
     func sayHello() {
-        let request = URLRequest(url: helloURL!)
+        var request = URLRequest(url: helloURL!)
+        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
         
         let task = defaultSession.dataTask(with: request) { (data, response, error) in
             let message: String
@@ -137,6 +143,7 @@ struct ContentView: View {
         // We allways set the API key
         var request = URLRequest(url: shapesURL)
         request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
+        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
         let task = defaultSession.dataTask(with: request) { (data, response, error) in
             var message: String
             var image: String
