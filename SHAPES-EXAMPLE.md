@@ -42,7 +42,7 @@ This checks the connectivity by connecting to the endpoint `https://shapes.appro
 
 This contacts `https://shapes.approov.io/v1/shapes` to get the name of a random shape. This endpoint is protected with an API key that is built into the code, and therefore can be easily extracted from the app. The meter shows API key only.
 
-When a request fails, the card shows the API's reason, a "What to check" hint and the request ID. The app also logs one line for each result, for example `Shapes GET /v3/shapes 400 token_missing 6e91b433-a320-444d-99fb-31a61410ed39`. Include this line if you contact Approov support.
+When a request fails, the card shows the API's reason, a "What to check" hint and, if the API sends one, the request ID. The app also logs one line for each result, for example `Shapes GET /v3/shapes 400 token_missing 6e91b433-a320-444d-99fb-31a61410ed39`. Include this line if you contact Approov support.
 
 Every request also sends the `X-Approov-Quickstart` header, which tells the Shapes API which quickstart made it. You do not need to change it.
 
@@ -185,7 +185,7 @@ ApproovService.setServiceMutator(
     <img src="readme-images/shape-signed.png" width="256" title="Shape Signed">
  </p>
 
- This indicates that in addition to the app obtaining a validly signed Approov token, the message also has a valid signature. The meter fills Signature only when the response says the install signature was valid. If message signing is off for your account, the API still returns a shape, and the meter says that the requests are not signed.
+ This indicates that in addition to the app obtaining a validly signed Approov token, the message also has a valid signature. The meter fills Signature only when the response says the install signature was valid. If message signing is off for your account, the API still returns a shape, and the meter says that the requests are not signed. Today shapes.approov.io does not send this in its response, so Signature stays empty, as in the screenshot above. The card text, "approoved with valid message signature", tells you the signature was checked.
 
 ## SHAPES APP WITH SECRETS PROTECTION
 
