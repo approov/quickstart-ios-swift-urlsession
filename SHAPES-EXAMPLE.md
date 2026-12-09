@@ -5,7 +5,7 @@ This quickstart is written specifically for native iOS and watchOS apps that are
 ## WHAT YOU WILL NEED
 * Access to a trial or paid Approov account
 * The `approov` command line tool [installed](https://approov.io/docs/latest/approov-installation/) with access to your account
-* [Xcode](https://developer.apple.com/xcode/) installed (version 16.0 is used in this guide)
+* [Xcode](https://developer.apple.com/xcode/) installed (version 27.2 is used in this guide)
 * An iOS mobile device or simulator with iOS 15 or higher or a watchOS device with watchOS 9.0 or higher
 * The contents of this repo
 
@@ -17,29 +17,34 @@ Select your code signing certificate in the `Signing & Capabilities` tab and run
 
 ![Codesign App](readme-images/codesign-app.png)
 
-Once the application is running you will see two buttons:
+Once the application is running you will see the Shapes screen:
 
-<p>>
-    <img src="readme-images/app-startup.png" width="256" title="First Image Title">
-    <img src="readme-images/watch-app-startup.png" width="256" title="Shapes App Startup">
+<p>
+    <img src="readme-images/app-startup.png" width="256" title="Shapes App Startup">
+    <img src="readme-images/watch-app-startup.png" width="256" title="Shapes Watch App Startup">
 </p>
 
+The protection meter at the top shows which checks the shapes endpoint makes. It reads the path of the shapes URL, so it changes as you follow this guide. The two buttons at the bottom are `Say hello` and `Get shape`. The watch app shows the shape, the status and the result title only.
 
-Click on the `Hello` button and you should see this:
+Tap `Say hello` and you should see this:
 
 <p>
     <img src="readme-images/hello-okay.png" width="256" title="Hello Okay">
     <img src="readme-images/watch-hello-okay.png" width="256" title="Hello Okay">
 </p>
 
-This checks the connectivity by connecting to the endpoint `https://shapes.approov.io/v1/hello`. Now press the `Shape` button and you will see this (or another shape):
+This checks the connectivity by connecting to the endpoint `https://shapes.approov.io/hello`. Now tap `Get shape` and you will see this (or another shape):
 
 <p>
     <img src="readme-images/shape.png" width="256" title="Shape">
     <img src="readme-images/watch-shape.png" width="256" title="Shape">
 </p>
 
-This contacts `https://shapes.approov.io/v1/shapes` to get the name of a random shape. This endpoint is protected with an API key that is built into the code, and therefore can be easily extracted from the app.
+This contacts `https://shapes.approov.io/v1/shapes` to get the name of a random shape. This endpoint is protected with an API key that is built into the code, and therefore can be easily extracted from the app. The meter shows API key only.
+
+When a request fails, the card shows the API's reason, a "What to check" hint and the request ID. The app also logs one line for each result, for example `Shapes GET /v3/shapes 400 token_missing 6e91b433-a320-444d-99fb-31a61410ed39`. Include this line if you contact Approov support.
+
+Every request also sends the `X-Approov-Quickstart` header, which tells the Shapes API which quickstart made it. You do not need to change it.
 
 The subsequent steps of this guide show you how to provide better protection, either using an Approov token or by migrating the API key to become an Approov managed secret.
 
@@ -49,7 +54,7 @@ The Approov integration is available via the [`Swift Package Manager`](https://d
 
 ![Add Package Dependency](readme-images/AddPackage.png)
 
-Enter the repository `https://github.com/approov/approov-service-urlsession.git` into the search box. You will then have to select the relevant version you wish to use. To do so, select the `Exact Version`, after which the latest `tag` from the selected repository should be selected. If you would like to use an earlier version, just replace the latest one, but bear in mind that the combined watchOS and iOS support began with version `3.3.0`.
+Enter the repository `https://github.com/approov/approov-service-urlsession.git` into the search box. You will then have to select the relevant version you wish to use. To do so, select the `Exact Version`, after which the latest `tag` from the selected repository should be selected. This guide was tested with version `3.7.1`. If you would like to use an earlier version, just replace the latest one, but bear in mind that the combined watchOS and iOS support began with version `3.3.0`.
 
 Once you click `Add Package` the last step will confirm the package product and target selection. Please, make sure you select a library for each one of your targets:
 
@@ -97,6 +102,8 @@ Lastly, make sure we are using the Approov protected endpoint for the shapes ser
 let currentShapesEndpoint = "v3"
 ```
 
+The protection meter now shows API key and Approov. The rest of the app is in `ShapesClient.swift`, which makes the requests, and the screen files (`ShapesView.swift` and the files it uses, and `ShapesWatchScreen.swift` for the watch). You do not need to change them. Once the package is added, `ShapesClient.swift` also explains Approov errors, such as a rejected device or a failed pinning check.
+
 > The iOS sample targets iOS 15 or later to match the minimum deployment target supported by Xcode 27, and uses the scene-based lifecycle required when building with the iOS 27 SDK and running on iOS 27. UIKit loads `Main.storyboard` through the scene configuration in `Info.plist`.
 
 ## ADD YOUR SIGNING CERTIFICATE TO APPROOV
@@ -123,7 +130,7 @@ If it is not possible to download the correct certificate from the portal then i
 
 ## RUNNING THE SHAPES APP WITH APPROOV
 
-Run the app (without any debugger attached) and press the `Shape` button. You should now see this (or another shape):
+Run the app (without any debugger attached) and tap `Get shape`. You should now see this (or another shape):
 
 <p>
     <img src="readme-images/shape-approoved.png" width="256" title="Shape Approoved">
@@ -137,7 +144,8 @@ This means that the app is getting a validly signed Approov token to present to 
 If you still don't get a valid shape then there are some things you can try. Remember this may be because the device you are using has some characteristics that cause rejection for the currently set [Security Policy](https://approov.io/docs/latest/approov-usage-documentation/#security-policies) on your account:
 
 * Ensure that the version of the app you are running is signed with the correct certificate.
-* Look at the console output from the device using the [Console](https://support.apple.com/en-gb/guide/console/welcome/mac) app from MacOS. This provides console output for a connected simulator or physical device. Select the device and search for `ApproovService` to obtain specific logging related to Approov. This will show lines including the loggable form of any tokens obtained by the app. You can easily [check](https://approov.io/docs/latest/approov-usage-documentation/#loggable-tokens) the validity and find out any reason for a failure.
+* Read the card: it shows the API's reason, for example "The request has no Approov-Token header", and a hint on what to check.
+* Look at the console output from the device using the [Console](https://support.apple.com/en-gb/guide/console/welcome/mac) app from MacOS. This provides console output for a connected simulator or physical device. Select the device and search for `Shapes GET` to see the result of each request, or for `ApproovService` to obtain specific logging related to Approov. This will show lines including the loggable form of any tokens obtained by the app. You can easily [check](https://approov.io/docs/latest/approov-usage-documentation/#loggable-tokens) the validity and find out any reason for a failure.
 * Use `approov metrics` to see [Live Metrics](https://approov.io/docs/latest/approov-usage-documentation/#metrics-graphs) of the cause of failure.
 * You can use a debugger or simulator and get valid Approov tokens on a specific device by ensuring you are [forcing a device ID to pass](https://approov.io/docs/latest/approov-usage-documentation/#forcing-a-device-id-to-pass). As a shortcut, you can use the `latest` as discussed so that the `device ID` doesn't need to be extracted from the logs or an Approov token.
 * Also, you can use a debugger and get valid Approov tokens on any device if you [mark the signing certificate as being for development](https://approov.io/docs/latest/approov-usage-documentation/#development-app-signing-certificates).
@@ -156,11 +164,11 @@ The v5 endpoint checks the installation message signature only. If your app also
 let currentShapesEndpoint = "v5"
 ```
 
- 2. Uncomment the message signing setup code in `ViewController.swift` and `ContentView.swift`. This adds an interceptor extension to the ApproovService which adds the message signature to the request automatically.
+ 2. Uncomment the message signing setup code in `ViewController.swift` and `ContentView.swift`. This sets a service mutator on the ApproovService which adds the message signature to the request automatically.
 
 ```swift
 //*** UNCOMMENT THE LINES BELOW FOR APPROOV USING INSTALLATION MESSAGE SIGNING
-ApproovService.setApproovInterceptorExtensions(
+ApproovService.setServiceMutator(
     ApproovDefaultMessageSigning().setDefaultFactory(
         ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
 ```
@@ -171,13 +179,13 @@ ApproovService.setApproovInterceptorExtensions(
  approov policy -setInstallPubKey on
  ```
 
- 4. Build and run the app again and press the `Shape` button. You should see this (or another shape):
+ 4. Build and run the app again and tap `Get shape`. You should see this (or another shape):
 
  <p>
-    <img src="readme-images/shape-approoved.png" width="256" title="Shape Approoved">
+    <img src="readme-images/shape-signed.png" width="256" title="Shape Signed">
  </p>
 
- This indicates that in addition to the app obtaining a validly signed Approov token, the message also has a valid signature.
+ This indicates that in addition to the app obtaining a validly signed Approov token, the message also has a valid signature. The meter fills Signature only when the response says the install signature was valid. If message signing is off for your account, the API still returns a shape, and the meter says that the requests are not signed.
 
 ## SHAPES APP WITH SECRETS PROTECTION
 
@@ -207,7 +215,7 @@ ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
 
 This processes the headers and replaces in the actual API key as required.
 
-Run the app again and press the `Get Shape` button. You should now see this (or another shape):
+Run the app again and tap `Get shape`. You should now see this (or another shape):
 
 <p>
     <img src="readme-images/shape.png" width="256" title="Shape">

@@ -6,7 +6,7 @@ This page provides all the steps for integrating Approov into your app. Addition
 
 To follow this guide you should have received an onboarding email for a trial or paid Approov account.
 
-Note that the minimum requirement is iOS 11 and watchOS 9. You cannot use Approov in apps that support iOS versions older than this. The included iOS Shapes sample targets iOS 15 or later and adopts the scene-based lifecycle required for apps built with the iOS 27 SDK and run on iOS 27.
+Note that the minimum requirement is iOS 12 and watchOS 9. You cannot use Approov in apps that support iOS versions older than this. The included iOS Shapes sample targets iOS 15 or later and adopts the scene-based lifecycle required for apps built with the iOS 27 SDK and run on iOS 27.
 
 ## ADDING APPROOV SERVICE DEPENDENCY
 The Approov integration is available via the [`Swift Package Manager`](https://developer.apple.com/documentation/swift_packages/adding_package_dependencies_to_your_app). This allows inclusion into the project by simply specifying a dependency in the `File -> Add Packages...` Xcode option if the project is selected:
@@ -25,8 +25,8 @@ The `ApproovURLSession` class mimics the interface of the `URLSession` class pro
 ```swift
 import ApproovURLSessionPackage
 
-try! ApproovService.initialize("<enter-your-config-string-here>")
-let session = ApproovURLSession(URLSessionConfiguration.default)
+try! ApproovService.initialize(config: "<enter-your-config-string-here>")
+let session = ApproovURLSession(configuration: .default)
 ```
 
 Additionally, the Approov SDK wrapper class, `ApproovService` needs to be initialized before using the `ApproovURLSession` object. The `<enter-your-config-string-here>` is a custom string that configures your Approov account access. This will have been provided in your Approov onboarding email (it will be something like `#123456#K/XPlLtfcwnWkzv99Wj5VmAxo4CrU267J1KlQyoz8Qo=`).
