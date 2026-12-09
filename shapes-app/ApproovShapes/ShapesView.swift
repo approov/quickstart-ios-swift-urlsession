@@ -69,13 +69,19 @@ final class ShapesView: UIView {
     func showLoading(path: String, from button: UIButton) {
         stageView.show(.idle)
         setCaption("Calling \(path)…")
-        button.configuration?.showsActivityIndicator = true
+        // with reduce motion on, a still ring takes the place of the spinning indicator
+        if Theme.reduceMotion {
+            button.configuration?.image = Self.stillSpinner
+        } else {
+            button.configuration?.showsActivityIndicator = true
+        }
     }
 
     // The result of a request
     func show(_ result: ShapesResult) {
         for button in [helloButton, shapeButton] {
             button.configuration?.showsActivityIndicator = false
+            button.configuration?.image = nil
         }
         // a shape response can change the v5 level; a rejected request leaves the meter as it was
         if result.tone == .ok, result.stage != .hello {
@@ -231,6 +237,14 @@ final class ShapesView: UIView {
         ])
         setCaption(nil)
     }
+
+    // The spinner with reduce motion on: a full ring at 0.6 opacity in the button's text colour
+    private static let stillSpinner: UIImage = UIGraphicsImageRenderer(size: CGSize(width: 16, height: 16)).image { _ in
+        let ring = UIBezierPath(ovalIn: CGRect(x: 1, y: 1, width: 14, height: 14))
+        ring.lineWidth = 2
+        UIColor.black.withAlphaComponent(0.6).setStroke()
+        ring.stroke()
+    }.withRenderingMode(.alwaysTemplate)
 
     // "Say hello" is secondary and "Get shape" primary. While a request is in flight, the tapped button shows a
     // spinner before its label; both stay enabled and ViewController ignores their taps.

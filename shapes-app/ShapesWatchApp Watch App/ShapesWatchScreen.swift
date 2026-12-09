@@ -26,6 +26,7 @@ struct ShapesWatchScreen: View {
     @State private var result: ShapesResult?
     @State private var loadingPath: String?
     @State private var loadingHello = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -101,9 +102,18 @@ struct ShapesWatchScreen: View {
     private func label(_ title: String, loading: Bool) -> some View {
         HStack(spacing: 8) {
             if loading {
-                ProgressView()
-                    .frame(width: 16, height: 16)
-                    .scaleEffect(0.6)
+                if reduceMotion {
+                    // with reduce motion on, a still ring takes the place of the spinning indicator
+                    Circle()
+                        .stroke(lineWidth: 2)
+                        .opacity(0.6)
+                        .frame(width: 14, height: 14)
+                        .frame(width: 16, height: 16)
+                } else {
+                    ProgressView()
+                        .frame(width: 16, height: 16)
+                        .scaleEffect(0.6)
+                }
             }
             Text(title)
                 .font(.system(size: 17, weight: .semibold))
