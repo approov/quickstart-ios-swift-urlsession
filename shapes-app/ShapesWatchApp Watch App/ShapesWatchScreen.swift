@@ -134,6 +134,7 @@ struct ShapesWatchScreen: View {
 // Full-width, fully rounded buttons: "Get shape" is filled, "Say hello" has an outline
 private struct ShapesButtonStyle: ButtonStyle {
     let primary: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -145,7 +146,8 @@ private struct ShapesButtonStyle: ButtonStyle {
                 Capsule().stroke(primary ? Color.clear : Color("line-strong"), lineWidth: 1.5)
             )
             .opacity(configuration.isPressed ? 0.8 : 1)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            // pressed: 0.98 scale, none with reduce motion on
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
     }
 }
 
