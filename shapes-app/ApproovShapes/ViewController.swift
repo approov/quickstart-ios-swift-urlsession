@@ -44,9 +44,15 @@ class ViewController: UIViewController {
     //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
 
-    // Sent on every request so the Shapes API can count each quickstart
-    let quickstartHeader = "X-Approov-Quickstart"
+    // Sent on every request in the X-Approov-Quickstart header
     let quickstartID = "quickstart-ios-swift-urlsession"
+
+    // Makes the requests and reads the results (see ShapesClient.swift)
+    lazy var shapesClient = ShapesClient(
+        session: defaultSession,
+        shapesURL: URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!,
+        apiKey: apiSecretKey,
+        quickstartID: quickstartID)
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,132 +69,38 @@ class ViewController: UIViewController {
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-    }
-    
     // Check hello endpoint
     @IBAction func checkHello() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking connectivity..."
+        let started = shapesClient.sayHello { result in
+            self.show(result)
         }
-        let helloURL = URL(string: "https://shapes.approov.io/hello")!
-        var request = URLRequest(url: helloURL)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            let message: String
-            let image: UIImage?
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code): OK"
-                        image = UIImage(named: "hello")
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = UIImage(named: "confused")
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = UIImage(named: "confused")
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = UIImage(named: "confused")
-            }
-            
-            NSLog("\(helloURL): \(message)")
-            
-            // Display the image on screen using the main queue
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+        if started {
+            statusImageView.image = UIImage(named: "approov")
+            statusTextView.text = "Checking connectivity..."
         }
-        
-        task.resume()
     }
-    
-    
+
     // Check Approov-protected shapes endpoint
     @IBAction func checkShape() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking app authenticity..."
+        let started = shapesClient.getShape { result in
+            self.show(result)
         }
-        let shapesURL = URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!
-        var request = URLRequest(url: shapesURL)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            var message: String
-            let image: UIImage?
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code)"
-                        // unmarshal the JSON response
-                        do {
-                            let jsonObject = try JSONSerialization.jsonObject(with: data!, options: [])
-                            let jsonDict = jsonObject as? [String: Any]
-                            message = (jsonDict!["status"] as! String)
-                            let shape = (jsonDict!["shape"] as? String)!.lowercased()
-                            switch shape {
-                            case "circle":
-                                image = UIImage(named: "Circle")
-                            case "rectangle":
-                                image = UIImage(named: "Rectangle")
-                            case "square":
-                                image = UIImage(named: "Square")
-                            case "triangle":
-                                image = UIImage(named: "Triangle")
-                            default:
-                                message = "\(code): unknown shape '\(shape)'"
-                                image = UIImage(named: "confused")
-                            }
-                        } catch {
-                            message = "\(code): Invalid JSON from Shapes response"
-                            image = UIImage(named: "confused")
-                        }
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = UIImage(named: "confused")
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = UIImage(named: "confused")
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = UIImage(named: "confused")
-            }
-            
-            NSLog("\(shapesURL): \(message)")
+        if started {
+            statusImageView.image = UIImage(named: "approov")
+            statusTextView.text = "Checking app authenticity..."
+        }
+    }
 
-            // Display the image on screen using the main queue
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+    // Show the result of a request
+    func show(_ result: ShapesResult) {
+        switch result.stage {
+        case .hello:
+            statusImageView.image = UIImage(named: "hello")
+        case .shape(let kind):
+            statusImageView.image = UIImage(named: kind.name)
+        default:
+            statusImageView.image = UIImage(named: "confused")
         }
-    
-        task.resume()
+        statusTextView.text = "\(result.pill): \(result.title)"
     }
 }

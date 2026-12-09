@@ -28,18 +28,18 @@ let apiSecretKey = "yXClypapWNHIifHUWmBIyPFAm"
 //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
 //let apiSecretKey = "shapes_api_key_placeholder"
 
-// Sent on every request so the Shapes API can count each quickstart
-let quickstartHeader = "X-Approov-Quickstart"
+// Sent on every request in the X-Approov-Quickstart header
 let quickstartID = "quickstart-ios-swift-urlsession/watch"
-
-// The hello url
-let helloURL = URL(string: "https://shapes.approov.io/hello")
 
 // The shapes endpoint:
 //     /v1/ is unprotected
 //     /v3/ uses protection with Approov
 //     /v5/ additionally uses installation message signing
 let shapesURL = URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!
+
+// Makes the requests and reads the results (see ShapesClient.swift)
+let shapesClient = ShapesClient(session: defaultSession, shapesURL: shapesURL, apiKey: apiSecretKey,
+                                quickstartID: quickstartID)
 
 struct ContentView: View {
     
@@ -85,133 +85,35 @@ struct ContentView: View {
         .background(LinearGradient(gradient: Gradient(colors: [Color.cyan.opacity(0.9), Color.cyan.opacity(0.5)]), startPoint: .top, endPoint: .bottom)) // Red gradient background for HStack
     }
     
-    // Update background and message
-    func updateBackgroundAndMessage(background: String, message: String, delay: TimeInterval) {
-        // Update the UI on the main queue
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-            mImage = background
-            mText = message
-        }
-    }
-    
     // Check hello endpoint
     func sayHello() {
-        var request = URLRequest(url: helloURL!)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            let message: String
-            let image: String
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code): OK"
-                        image = "hello"
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = "confused"
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = "confused"
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = "confused"
-            }
-            
-            print("\(String(describing: helloURL)): \(message)")
-            
-            updateBackgroundAndMessage(background: image, message: message, delay: 0)
+        shapesClient.sayHello { result in
+            show(result)
         }
-        
-        task.resume()
-    } // getHello
-    
+    }
+
     // Get a shape
     func getShape() {
-        updateBackgroundAndMessage(background: "approov", message: "Checking app ...", delay: 0)
-        // We allways set the API key
-        var request = URLRequest(url: shapesURL)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        request.setValue(quickstartID, forHTTPHeaderField: quickstartHeader)
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            var message: String
-            var image: String
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code)"
-                        // unmarshal the JSON response
-                        do {
-                            let jsonObject = try JSONSerialization.jsonObject(with: data!, options: [])
-                            let jsonDict = jsonObject as? [String: Any]
-                            let responseMessage = (jsonDict!["status"] as! String)
-                            message = protectionType(from: responseMessage) ?? responseMessage
-                            
-                            let shape = (jsonDict!["shape"] as? String)!.lowercased()
-                            switch shape {
-                            case "circle":
-                                image = "Circle"
-                            case "rectangle":
-                                image = "Rectangle"
-                            case "square":
-                                image = "Square"
-                            case "triangle":
-                                image = "Triangle"
-                            default:
-                                message = "\(code): unknown shape '\(shape)'"
-                                image = "confused"
-                            }
-                        } catch {
-                            message = "\(code): Invalid JSON from Shapes response"
-                            image = "confused"
-                        }
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = "confused"
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = "confused"
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = "confused"
-            }
-            
-            print("\(shapesURL): \(message)")
-            updateBackgroundAndMessage(background: image, message: message, delay: 1)
+        let started = shapesClient.getShape { result in
+            show(result)
         }
-    
-        task.resume()
-    } // getShape
+        if started {
+            mImage = "approov"
+            mText = "Checking app ..."
+        }
+    }
 
-    // Extract protection type from return message
-    func protectionType(from input: String) -> String? {
-        if let startRange = input.range(of: "("), let endRange = input.range(of: ")", range: startRange.upperBound..<input.endIndex) {
-            let textInsideParentheses = input[startRange.upperBound..<endRange.lowerBound].trimmingCharacters(in: .whitespaces)
-            return textInsideParentheses
+    // Show the result of a request
+    func show(_ result: ShapesResult) {
+        switch result.stage {
+        case .hello:
+            mImage = "hello"
+        case .shape(let kind):
+            mImage = kind.name
+        default:
+            mImage = "confused"
         }
-        
-        return nil
+        mText = "\(result.pill): \(result.title)"
     }
 } // Struct
 

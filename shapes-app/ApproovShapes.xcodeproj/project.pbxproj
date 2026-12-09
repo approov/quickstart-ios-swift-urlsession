@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		362F28AB2D0925354745A206 /* ShapesClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */; };
+		8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */; };
 		AA2700000000000000000001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2700000000000000000002 /* SceneDelegate.swift */; };
 		17D1FF542CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 17D1FF532CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		17D1FFDA2CB1A15500F0B8A6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 17D1FFD42CB1A15500F0B8A6 /* Preview Assets.xcassets */; };
@@ -55,6 +57,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesClient.swift; sourceTree = "<group>"; };
 		AA2700000000000000000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		17D1FF4E2CAEB6A100F0B8A6 /* ShapesWatchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShapesWatchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		17D1FF532CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ShapesWatchApp Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -130,6 +133,7 @@
 		8475651621EFCC4A0094ED94 /* ApproovShapes */ = {
 			isa = PBXGroup;
 			children = (
+				C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */,
 				8475651721EFCC4A0094ED94 /* AppDelegate.swift */,
 				AA2700000000000000000002 /* SceneDelegate.swift */,
 				846743E621EFD27A00EEE48A /* Assets.xcassets */,
@@ -276,6 +280,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				362F28AB2D0925354745A206 /* ShapesClient.swift in Sources */,
 				17D1FFDC2CB1A15500F0B8A6 /* ContentView.swift in Sources */,
 				17D1FFDD2CB1A15500F0B8A6 /* ShapesWatchAppApp.swift in Sources */,
 			);
@@ -285,6 +290,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */,
 				8475651A21EFCC4A0094ED94 /* ViewController.swift in Sources */,
 				8475651821EFCC4A0094ED94 /* AppDelegate.swift in Sources */,
 				AA2700000000000000000001 /* SceneDelegate.swift in Sources */,
