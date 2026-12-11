@@ -265,7 +265,7 @@ A token proves the app is genuine, but someone who captures a token could attach
 The `STEP 8` lines must come after `initialize`, because `initialize` resets the configuration. If message signing is off for your account, you still get a shape, and the meter says the requests are not signed. More in [message signing](https://github.com/approov/approov-service-urlsession/blob/main/ADVANCED.md#message-signing).
 </details>
 
-## Hide the key
+## Runtime Secrets
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-images/part-secret-dark.svg">
