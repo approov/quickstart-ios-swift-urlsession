@@ -24,7 +24,7 @@ To add Approov to your own app later, follow the [package README](https://github
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-images/journey-dark.svg">
-  <img alt="What the API checks as you go: API key only at step 1, an Approov token from step 7, a signature from step 8, and at step 9 the API key comes from Approov." src="readme-images/journey-light.svg">
+  <img alt="What the API checks as you go: API key only at step 1, an Approov token from step 7, a signature from step 8, and at step 9 the API key is delivered at runtime as a secure string." src="readme-images/journey-light.svg">
 </picture>
 
 Nine steps, about 20 minutes. Each line of code you change is marked with a `STEP` comment and its number.
@@ -269,12 +269,12 @@ The `STEP 8` lines must come after `initialize`, because `initialize` resets the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-images/part-secret-dark.svg">
-  <img alt="Your code sends a placeholder. The Approov package swaps in the real key, which the Approov cloud gives only to a genuine app, and the Shapes API gets the real key." src="readme-images/part-secret-light.svg">
+  <img alt="Your code sends a placeholder. The Approov package swaps in the real key, which the Approov cloud delivers at runtime as a secure string only to a genuine app, and the Shapes API gets the real key." src="readme-images/part-secret-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-images/step-9-dark.svg">
-  <img alt="Step 9 of 9, hide the key. Changes: ViewController.swift, terminal, run the app." src="readme-images/step-9-light.svg">
+  <img alt="Step 9 of 9, Runtime Secrets. Changes: ViewController.swift, terminal, run the app." src="readme-images/step-9-light.svg">
 </picture>
 
 ### Deliver the API key at runtime
