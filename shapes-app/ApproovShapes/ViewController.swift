@@ -48,6 +48,11 @@ class ViewController: UIViewController {
         // *** STEP 4: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
         //try! ApproovService.initialize(config: "<enter-your-config-string-here>")
 
+        // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR DEV KEY ***
+        #if DEBUG
+        //ApproovService.setDevKey(devKey: "<enter-your-dev-key-here>")
+        #endif
+
         // *** STEP 8: UNCOMMENT THE LINES BELOW TO SIGN EACH REQUEST ***
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
