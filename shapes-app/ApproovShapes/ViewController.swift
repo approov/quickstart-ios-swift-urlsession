@@ -16,30 +16,21 @@
 
 import UIKit
 
-//*** UNCOMMENT THE LINE BELOW FOR APPROOV
+// *** STEP 4: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import ApproovURLSessionPackage
 
 class ViewController: UIViewController {
-    //*** COMMENT THE LINE BELOW IF USING APPROOV
+    // *** STEP 6: COMMENT OUT THE LINE BELOW ***
     var defaultSession = URLSession(configuration: .default)
-    
-    //*** UNCOMMENT THE LINE BELOW FOR APPROOV
+
+    // *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
     //var defaultSession = ApproovURLSession(configuration: .default)
-    
-    //*** COMMENT THE LINE BELOW TO USE APPROOV API PROTECTION
+
+    // STEP 7: change v1 to v3. STEP 8: change v3 to v5. STEP 9: change back to v1.
     let currentShapesEndpoint = "v1"
-    
-    //*** UNCOMMENT THE LINE BELOW TO USE APPROOV API PROTECTION
-    //let currentShapesEndpoint = "v3"
 
-    //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING INSTALLATION MESSAGE SIGNING
-    //let currentShapesEndpoint = "v5"
-
-    //*** COMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
+    // STEP 9: replace the API key with shapes_api_key_placeholder
     let apiSecretKey = "yXClypapWNHIifHUWmBIyPFAm"
-    
-    //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
-    //let apiSecretKey = "shapes_api_key_placeholder"
 
     // Sent on every request in the X-Approov-Quickstart header
     let quickstartID = "quickstart-ios-swift-urlsession"
@@ -54,16 +45,21 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        //*** UNCOMMENT THE LINE BELOW TO USE APPROOV
+        // *** STEP 4: UNCOMMENT THE LINE BELOW AND ADD YOUR CONFIG STRING ***
         //try! ApproovService.initialize(config: "<enter-your-config-string-here>")
 
-        //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
-        //ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
+        // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR DEV KEY ***
+        #if DEBUG
+        //ApproovService.setDevKey(devKey: "<enter-your-dev-key-here>")
+        #endif
 
-        //*** UNCOMMENT THE LINES BELOW FOR APPROOV USING INSTALLATION MESSAGE SIGNING
+        // *** STEP 8: UNCOMMENT THE LINES BELOW TO SIGN EACH REQUEST ***
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
+
+        // *** STEP 9: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
+        //ApproovService.addSubstitutionHeader(header: "Api-Key", prefix: nil)
 
         // Set up the screen
         shapesView.configure(subtitle: "Swift · URLSession", shapesPath: shapesClient.shapesURL.path)
