@@ -20,9 +20,6 @@ import UIKit
 //import ApproovURLSessionPackage
 
 class ViewController: UIViewController {
-    @IBOutlet weak var statusImageView: UIImageView!
-    @IBOutlet weak var statusTextView: UILabel!
-    
     //*** COMMENT THE LINE BELOW IF USING APPROOV
     var defaultSession = URLSession(configuration: .default)
     
@@ -43,6 +40,16 @@ class ViewController: UIViewController {
     
     //*** UNCOMMENT THE LINE BELOW FOR APPROOV USING SECRETS PROTECTION
     //let apiSecretKey = "shapes_api_key_placeholder"
+
+    // Sent on every request in the X-Approov-Quickstart header
+    let quickstartID = "quickstart-ios-swift-urlsession"
+
+    // Makes the requests and reads the results (see ShapesClient.swift)
+    lazy var shapesClient = ShapesClient(
+        session: defaultSession,
+        shapesURL: URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!,
+        apiKey: apiSecretKey,
+        quickstartID: quickstartID)
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,131 +64,33 @@ class ViewController: UIViewController {
         //ApproovService.setServiceMutator(
         //    ApproovDefaultMessageSigning().setDefaultFactory(
         //        ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
+
+        // Set up the screen
+        shapesView.configure(subtitle: "Swift · URLSession", shapesPath: shapesClient.shapesURL.path)
+        shapesView.helloButton.addTarget(self, action: #selector(checkHello), for: .touchUpInside)
+        shapesView.shapeButton.addTarget(self, action: #selector(checkShape), for: .touchUpInside)
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-    }
-    
+    // The screen, from Main.storyboard (see ShapesView.swift)
+    var shapesView: ShapesView { return view as! ShapesView }
+
     // Check hello endpoint
-    @IBAction func checkHello() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking connectivity..."
+    @objc func checkHello() {
+        let started = shapesClient.sayHello { result in
+            self.shapesView.show(result)
         }
-        let helloURL = URL(string: "https://shapes.approov.io/v1/hello")!
-        let request = URLRequest(url: helloURL)
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            let message: String
-            let image: UIImage?
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code): OK"
-                        image = UIImage(named: "hello")
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = UIImage(named: "confused")
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = UIImage(named: "confused")
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = UIImage(named: "confused")
-            }
-            
-            NSLog("\(helloURL): \(message)")
-            
-            // Display the image on screen using the main queue
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+        if started {
+            shapesView.showLoading(path: ShapesClient.helloURL.path, from: shapesView.helloButton)
         }
-        
-        task.resume()
     }
-    
-    
-    // Check Approov-protected shapes endpoint
-    @IBAction func checkShape() {
-        DispatchQueue.main.async {
-            self.statusImageView.image = UIImage(named: "approov")
-            self.statusTextView.text = "Checking app authenticity..."
-        }
-        let shapesURL = URL(string: "https://shapes.approov.io/" + currentShapesEndpoint + "/shapes")!
-        var request = URLRequest(url: shapesURL)
-        request.setValue(apiSecretKey, forHTTPHeaderField: "Api-Key")
-        let task = defaultSession.dataTask(with: request) { (data, response, error) in
-            var message: String
-            let image: UIImage?
-            
-            // analyze response
-            if (error == nil) {
-                if let httpResponse = response as? HTTPURLResponse {
-                    let code = httpResponse.statusCode
-                    if code == 200 {
-                        // successful http response
-                        message = "\(code)"
-                        // unmarshal the JSON response
-                        do {
-                            let jsonObject = try JSONSerialization.jsonObject(with: data!, options: [])
-                            let jsonDict = jsonObject as? [String: Any]
-                            message = (jsonDict!["status"] as! String)
-                            let shape = (jsonDict!["shape"] as? String)!.lowercased()
-                            switch shape {
-                            case "circle":
-                                image = UIImage(named: "Circle")
-                            case "rectangle":
-                                image = UIImage(named: "Rectangle")
-                            case "square":
-                                image = UIImage(named: "Square")
-                            case "triangle":
-                                image = UIImage(named: "Triangle")
-                            default:
-                                message = "\(code): unknown shape '\(shape)'"
-                                image = UIImage(named: "confused")
-                            }
-                        } catch {
-                            message = "\(code): Invalid JSON from Shapes response"
-                            image = UIImage(named: "confused")
-                        }
-                    } else {
-                        // unexpected http response
-                        let reason = HTTPURLResponse.localizedString(forStatusCode: code)
-                        message = "\(code): \(reason)"
-                        image = UIImage(named: "confused")
-                    }
-                } else {
-                    // not an http response
-                    message = "Not an HTTP response"
-                    image = UIImage(named: "confused")
-                }
-            } else {
-                // other networking failure
-                message = "Networking error: \(error!.localizedDescription)"
-                image = UIImage(named: "confused")
-            }
-            
-            NSLog("\(shapesURL): \(message)")
 
-            // Display the image on screen using the main queue
-            DispatchQueue.main.async {
-                self.statusImageView.image = image
-                self.statusTextView.text = message
-            }
+    // Check Approov-protected shapes endpoint
+    @objc func checkShape() {
+        let started = shapesClient.getShape { result in
+            self.shapesView.show(result)
         }
-    
-        task.resume()
+        if started {
+            shapesView.showLoading(path: shapesClient.shapesURL.path, from: shapesView.shapeButton)
+        }
     }
 }

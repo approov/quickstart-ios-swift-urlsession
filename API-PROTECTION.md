@@ -54,12 +54,12 @@ If it is not possible to download the correct certificate from the portal then i
  If you are using the `ApproovService` networking stack, then Approov can automatically generate and add the message signature. You should use this method whenever possible. You enable this by making the following call once, after initialization:
 
  ```swift
-ApproovService.setApproovInterceptorExtensions(
+ApproovService.setServiceMutator(
     ApproovDefaultMessageSigning().setDefaultFactory(
         ApproovDefaultMessageSigning.generateDefaultSignatureParametersFactory()))
 ```
 
-With this interceptor extension in place the Approov networking interceptor computes the request message signature and adds it to the request as required when the app passes attestation.
+With this service mutator in place the Approov networking interceptor computes the request message signature and adds it to the request as required when the app passes attestation.
 
  You can see a [worked example](https://github.com/approov/quickstart-ios-swift-urlsession/blob/master/SHAPES-EXAMPLE.md#shapes-app-with-installation-message-signing) for the Shapes app.
 

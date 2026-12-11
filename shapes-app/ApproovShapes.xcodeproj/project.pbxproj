@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7CB2C14C0868501C6A72EB81 /* ShapesWatchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298DA116568D6341ABB7E92A /* ShapesWatchScreen.swift */; };
+		A85F5FF1D93F22C9C3F9AF27 /* ShapesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E82C2795B8635DEC7F30C6 /* ShapesView.swift */; };
+		78CBB7483ADD964888696139 /* ResultCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69476D480A3BA4E851E74AB1 /* ResultCardView.swift */; };
+		ADB308D6EBD2D6D320A79DF3 /* ProtectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E96C58A28AE457719F830E /* ProtectionView.swift */; };
+		91CA038F0F50936FB67FB8C4 /* ShapeStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464918C5E3B844E67BA53008 /* ShapeStageView.swift */; };
+		AC21FB5FA9CAC6F03D0B5DF0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19880903CEC7A684B36E5556 /* Theme.swift */; };
+		362F28AB2D0925354745A206 /* ShapesClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */; };
+		8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */; };
 		AA2700000000000000000001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2700000000000000000002 /* SceneDelegate.swift */; };
 		17D1FF542CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 17D1FF532CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		17D1FFDA2CB1A15500F0B8A6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 17D1FFD42CB1A15500F0B8A6 /* Preview Assets.xcassets */; };
@@ -55,6 +63,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		298DA116568D6341ABB7E92A /* ShapesWatchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesWatchScreen.swift; sourceTree = "<group>"; };
+		08E82C2795B8635DEC7F30C6 /* ShapesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesView.swift; sourceTree = "<group>"; };
+		69476D480A3BA4E851E74AB1 /* ResultCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultCardView.swift; sourceTree = "<group>"; };
+		F1E96C58A28AE457719F830E /* ProtectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectionView.swift; sourceTree = "<group>"; };
+		464918C5E3B844E67BA53008 /* ShapeStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapeStageView.swift; sourceTree = "<group>"; };
+		19880903CEC7A684B36E5556 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesClient.swift; sourceTree = "<group>"; };
 		AA2700000000000000000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		17D1FF4E2CAEB6A100F0B8A6 /* ShapesWatchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShapesWatchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		17D1FF532CAEB6A100F0B8A6 /* ShapesWatchApp Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ShapesWatchApp Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -100,6 +115,7 @@
 		17D1FFD92CB1A15500F0B8A6 /* ShapesWatchApp Watch App */ = {
 			isa = PBXGroup;
 			children = (
+				298DA116568D6341ABB7E92A /* ShapesWatchScreen.swift */,
 				17D1FFD52CB1A15500F0B8A6 /* Preview Content */,
 				17D1FFD62CB1A15500F0B8A6 /* Assets.xcassets */,
 				17D1FFD72CB1A15500F0B8A6 /* ContentView.swift */,
@@ -130,6 +146,12 @@
 		8475651621EFCC4A0094ED94 /* ApproovShapes */ = {
 			isa = PBXGroup;
 			children = (
+				08E82C2795B8635DEC7F30C6 /* ShapesView.swift */,
+				69476D480A3BA4E851E74AB1 /* ResultCardView.swift */,
+				F1E96C58A28AE457719F830E /* ProtectionView.swift */,
+				464918C5E3B844E67BA53008 /* ShapeStageView.swift */,
+				19880903CEC7A684B36E5556 /* Theme.swift */,
+				C93B2C9308E5A4517D5A1061 /* ShapesClient.swift */,
 				8475651721EFCC4A0094ED94 /* AppDelegate.swift */,
 				AA2700000000000000000002 /* SceneDelegate.swift */,
 				846743E621EFD27A00EEE48A /* Assets.xcassets */,
@@ -276,6 +298,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7CB2C14C0868501C6A72EB81 /* ShapesWatchScreen.swift in Sources */,
+				362F28AB2D0925354745A206 /* ShapesClient.swift in Sources */,
 				17D1FFDC2CB1A15500F0B8A6 /* ContentView.swift in Sources */,
 				17D1FFDD2CB1A15500F0B8A6 /* ShapesWatchAppApp.swift in Sources */,
 			);
@@ -285,6 +309,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A85F5FF1D93F22C9C3F9AF27 /* ShapesView.swift in Sources */,
+				78CBB7483ADD964888696139 /* ResultCardView.swift in Sources */,
+				ADB308D6EBD2D6D320A79DF3 /* ProtectionView.swift in Sources */,
+				91CA038F0F50936FB67FB8C4 /* ShapeStageView.swift in Sources */,
+				AC21FB5FA9CAC6F03D0B5DF0 /* Theme.swift in Sources */,
+				8B4F53DCEC78AF9BD6FBE148 /* ShapesClient.swift in Sources */,
 				8475651A21EFCC4A0094ED94 /* ViewController.swift in Sources */,
 				8475651821EFCC4A0094ED94 /* AppDelegate.swift in Sources */,
 				AA2700000000000000000001 /* SceneDelegate.swift in Sources */,
@@ -332,7 +362,7 @@
 				DEVELOPMENT_TEAM = 653V7L98XW;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
-				INFOPLIST_KEY_CFBundleDisplayName = ShapesWatchApp;
+				INFOPLIST_KEY_CFBundleDisplayName = Shapes;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.approov.ShapesWatchApp;
@@ -353,7 +383,7 @@
 				DEVELOPMENT_TEAM = 653V7L98XW;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
-				INFOPLIST_KEY_CFBundleDisplayName = ShapesWatchApp;
+				INFOPLIST_KEY_CFBundleDisplayName = Shapes;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.approov.ShapesWatchApp;
@@ -378,7 +408,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ShapesWatchApp;
+				INFOPLIST_KEY_CFBundleDisplayName = Shapes;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -395,7 +425,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 8.7;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
 			name = Debug;
 		};
@@ -415,7 +445,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = ShapesWatchApp;
+				INFOPLIST_KEY_CFBundleDisplayName = Shapes;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKWatchOnly = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -431,7 +461,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 8.7;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
 			name = Release;
 		};

@@ -7,7 +7,9 @@ target 'ApproovShapes' do
   use_frameworks!
   platform :ios, '15.0'
   # Use the git Podspec for the ApproovURLSession from folder 
-  pod 'ApproovURLSession', :git => 'https://github.com/approov/approov-service-urlsession.git', :tag => '3.5.13'
+  pod 'ApproovURLSession', :git => 'https://github.com/approov/approov-service-urlsession.git', :tag => '3.7.1'
+  # The Approov SDK that service layer 3.7.1 uses, from its GitHub release
+  pod 'approov-ios-sdk', :git => 'https://github.com/approov/approov-ios-sdk.git', :tag => '3.7.0'
   
 end
 
@@ -16,7 +18,22 @@ target 'ShapesWatchApp Watch App' do
   use_frameworks!
   platform :watchos, '9.0'
   # Use the git Podspec for the ApproovURLSession
-  pod 'ApproovURLSession', :git => 'https://github.com/approov/approov-service-urlsession.git', :tag => '3.5.13'
+  pod 'ApproovURLSession', :git => 'https://github.com/approov/approov-service-urlsession.git', :tag => '3.7.1'
+  # The Approov SDK that service layer 3.7.1 uses, from its GitHub release
+  pod 'approov-ios-sdk', :git => 'https://github.com/approov/approov-ios-sdk.git', :tag => '3.7.0'
 
 
+end
+# Xcode 27 builds for iOS 15 and watchOS 9 or later, so raise the older deployment targets of the pods
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] && config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+      if config.build_settings['WATCHOS_DEPLOYMENT_TARGET'] && config.build_settings['WATCHOS_DEPLOYMENT_TARGET'].to_f < 9.0
+        config.build_settings['WATCHOS_DEPLOYMENT_TARGET'] = '9.0'
+      end
+    end
+  end
 end
