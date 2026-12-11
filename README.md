@@ -277,9 +277,9 @@ The `STEP 8` lines must come after `initialize`, because `initialize` resets the
   <img alt="Step 9 of 9, hide the key. Changes: ViewController.swift, terminal, run the app." src="readme-images/step-9-light.svg">
 </picture>
 
-### Take the API key out of the app
+### Deliver the API key at runtime
 
-Use this when you can't change the API, for example when a third party runs it.
+Use this when you can't change the API, for example when a third party runs it. With Approov Runtime Secrets, the key no longer ships in your app. Approov stores it as a **secure string** and delivers it at runtime, only to your genuine app.
 
 1. In `ViewController.swift`, change `v5` back to `v1` in `currentShapesEndpoint`, and replace the API key with a placeholder:
 
@@ -287,7 +287,7 @@ Use this when you can't change the API, for example when a third party runs it.
         let apiSecretKey = "shapes_api_key_placeholder"
     ```
 
-2. Store the real key in Approov:
+2. Store the real key in Approov as a secure string:
 
     ```sh
     approov secstrings -addKey shapes_api_key_placeholder -predefinedValue yXClypapWNHIifHUWmBIyPFAm
@@ -295,7 +295,7 @@ Use this when you can't change the API, for example when a third party runs it.
 
 3. In `ViewController.swift`, uncomment the `STEP 9` line.
 
-Run the app and tap **Get shape**. You get a shape, **but the key is no longer in the app.** The app sends the placeholder, and the package swaps in the real key just before the request leaves, only on a device that passed Approov's checks.
+Run the app and tap **Get shape**. You get a shape, **but the key is no longer in the app.** The app sends the placeholder, and the package swaps in the secure string just before the request leaves, only on a device that passed Approov's checks.
 
 <details>
 <summary>More about secure strings</summary>
